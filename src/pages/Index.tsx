@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { generateTitles } from "@/lib/titleGenerator";
 import TitleCard from "@/components/TitleCard";
 import InfoSection from "@/components/InfoSection";
