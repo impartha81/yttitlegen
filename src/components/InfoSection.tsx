@@ -4,9 +4,9 @@ interface InfoSectionProps {
 }
 
 const InfoSection = ({ title, children }: InfoSectionProps) => (
-  <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
-    <h2 className="mb-4 text-xl font-bold text-foreground">{title}</h2>
-    <div className="text-sm leading-relaxed text-muted-foreground space-y-3">
+  <section className="rounded-[2rem] border border-white bg-white/60 backdrop-blur-xl p-8 md:p-10 shadow-[0_25px_50px_-20px_hsl(var(--accent)/0.18)]">
+    <h2 className="mb-5 text-2xl md:text-3xl font-bold text-primary">{title}</h2>
+    <div className="text-base leading-relaxed text-foreground/70 space-y-4">
       {children}
     </div>
   </section>
