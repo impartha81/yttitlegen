@@ -6,26 +6,32 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 0 72% 51%;
+    /* Arctic Frost palette */
+    --background: 210 47% 94%;
+    --foreground: 202 50% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 202 50% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 202 50% 24%;
+    --primary: 202 50% 36%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 0 0% 90%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 72% 51%;
+    --primary-hover: 202 52% 25%;
+    --secondary: 206 50% 88%;
+    --secondary-foreground: 202 50% 30%;
+    --muted: 206 50% 92%;
+    --muted-foreground: 204 30% 45%;
+    --accent: 204 47% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 0 72% 51%;
-    --radius: 0.75rem;
+    --border: 206 50% 81%;
+    --input: 206 50% 81%;
+    --ring: 204 47% 60%;
+    --radius: 1rem;
+
+    --shadow-soft: 0 20px 40px -15px hsl(204 47% 60% / 0.18);
+    --shadow-card: 0 15px 30px -8px hsl(202 50% 36% / 0.12);
+    --shadow-button: 0 20px 40px -10px hsl(202 50% 36% / 0.4);
 
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;

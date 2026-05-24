@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { generateTitles } from "@/lib/titleGenerator";
 import TitleCard from "@/components/TitleCard";
 import InfoSection from "@/components/InfoSection";
@@ -18,50 +18,57 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <div className="mx-auto max-w-3xl px-4 pt-16 pb-12 text-center md:pt-24">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary">
-          <Sparkles size={14} /> Free YouTube Title Generator
+      <div className="mx-auto max-w-2xl px-4 pt-16 pb-12 text-center md:pt-24">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-[0_4px_12px_hsl(var(--primary)/0.08)]">
+          <span className="flex h-2 w-2 rounded-full bg-accent animate-pulse" />
+          Free YouTube Title Generator
         </div>
-        <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-          Generate <span className="text-primary">Viral Titles</span> in Seconds
+        <h1 className="text-5xl font-bold tracking-tight text-primary md:text-6xl leading-tight">
+          Generate{" "}
+          <span className="bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent">
+            Viral Titles
+          </span>{" "}
+          in Seconds
         </h1>
-        <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
+        <p className="mt-6 text-lg text-foreground/70 max-w-lg mx-auto leading-relaxed">
           Create SEO-friendly, click-worthy YouTube titles that boost your views. Just enter your topic and let the magic happen.
         </p>
       </div>
 
       {/* Generator */}
       <div className="mx-auto max-w-2xl px-4">
-        <div className="rounded-2xl border border-border bg-card p-6">
-          <div className="space-y-4">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-foreground">Video Topic</label>
+        <div className="rounded-[2.5rem] border border-white bg-white/80 backdrop-blur-xl p-8 shadow-[0_30px_60px_-12px_hsl(var(--primary)/0.18)] ring-1 ring-border/30">
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <label className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Video Topic</label>
               <input
                 type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
                 placeholder="e.g. React Hooks, Morning Routine, Budget Tips..."
-                className="w-full rounded-xl border border-input bg-secondary px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+                className="w-full rounded-2xl border border-border/50 bg-card px-5 py-4 text-sm text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent transition shadow-[inset_0_2px_4px_hsl(var(--primary)/0.03)]"
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-foreground">Category</label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-input bg-secondary px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition appearance-none"
-              >
-                {categories.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
+            <div className="space-y-2">
+              <label className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Category</label>
+              <div className="relative">
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full rounded-2xl border border-border/50 bg-card px-5 py-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent transition appearance-none shadow-[inset_0_2px_4px_hsl(var(--primary)/0.03)]"
+                >
+                  {categories.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+                <ChevronDown size={18} className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-accent" />
+              </div>
             </div>
             <button
               onClick={handleGenerate}
               disabled={!topic.trim()}
-              className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full rounded-2xl bg-primary py-5 text-sm font-bold text-primary-foreground transition-all shadow-[0_20px_40px_-10px_hsl(var(--primary)/0.4)] hover:shadow-[0_25px_50px_-12px_hsl(var(--primary)/0.5)] hover:bg-[hsl(var(--primary-hover))] active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Generate Titles
             </button>
@@ -70,8 +77,13 @@ const Index = () => {
 
         {/* Results */}
         {titles.length > 0 && (
-          <div className="mt-8 space-y-3">
-            <h2 className="text-lg font-semibold text-foreground">Your Titles</h2>
+          <div className="mt-10 space-y-4">
+            <div className="flex items-center justify-between px-2">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-foreground/60">Generated Ideas</h2>
+              <span className="text-[10px] font-bold rounded-full bg-accent/10 px-2 py-0.5 text-accent">
+                {titles.length} Results
+              </span>
+            </div>
             {titles.map((t, i) => (
               <TitleCard key={`${t}-${i}`} title={t} index={i} />
             ))}
@@ -80,7 +92,7 @@ const Index = () => {
       </div>
 
       {/* Info Sections */}
-      <div className="mx-auto max-w-2xl px-4 py-16 space-y-6">
+      <div className="mx-auto max-w-2xl px-4 py-20 space-y-10">
         <InfoSection title="What is a YouTube Title Generator?">
           <p>A YouTube Title Generator is a tool that creates optimized, attention-grabbing titles for your videos. Great titles are the #1 factor in whether someone clicks on your video or scrolls past it.</p>
           <p>This tool combines proven title formulas — including numbers, power words, and curiosity triggers — with your specific topic to produce titles that are both SEO-friendly and irresistibly clickable.</p>
@@ -102,8 +114,10 @@ const Index = () => {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
-        YouTube Title Generator — Built to help creators grow.
+      <footer className="py-10 text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent/80">
+          YouTube Title Generator — Built to help creators grow
+        </p>
       </footer>
     </div>
   );
