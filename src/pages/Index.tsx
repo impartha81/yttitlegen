@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { generateTitles } from "@/lib/titleGenerator";
 import TitleCard from "@/components/TitleCard";
-import InfoSection from "@/components/InfoSection";
+import SeoContent from "@/components/SeoContent";
 
 const categories = ["Education", "Tech", "Vlog", "Finance", "Fitness", "Gaming"];
 
@@ -79,7 +79,7 @@ const Index = () => {
         {titles.length > 0 && (
           <div className="mt-10 space-y-4">
             <div className="flex items-center justify-between px-2">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-foreground/60">Generated Ideas</h2>
+              <p className="text-sm font-bold uppercase tracking-widest text-foreground/60">Generated Ideas</p>
               <span className="text-[10px] font-bold rounded-full bg-accent/10 px-2 py-0.5 text-accent">
                 {titles.length} Results
               </span>
@@ -91,26 +91,8 @@ const Index = () => {
         )}
       </div>
 
-      {/* Info Sections */}
-      <div className="mx-auto max-w-2xl px-4 py-20 space-y-10">
-        <InfoSection title="What is a YouTube Title Generator?">
-          <p>A YouTube Title Generator is a tool that creates optimized, attention-grabbing titles for your videos. Great titles are the #1 factor in whether someone clicks on your video or scrolls past it.</p>
-          <p>This tool combines proven title formulas — including numbers, power words, and curiosity triggers — with your specific topic to produce titles that are both SEO-friendly and irresistibly clickable.</p>
-        </InfoSection>
-
-        <InfoSection title="How to Write Viral YouTube Titles">
-          <p><strong className="text-foreground">Use numbers.</strong> Titles like "7 Tips..." or "5 Mistakes..." consistently outperform vague alternatives. Numbers set clear expectations.</p>
-          <p><strong className="text-foreground">Add power words.</strong> Words like "Ultimate," "Secret," "Insane," and "Proven" trigger emotional responses and boost click-through rates.</p>
-          <p><strong className="text-foreground">Create curiosity gaps.</strong> Phrases like "Here's What Happened" or "You Won't Believe" make viewers need to click to satisfy their curiosity.</p>
-          <p><strong className="text-foreground">Keep it under 60 characters.</strong> Shorter titles display fully in search results and are easier to scan on mobile devices.</p>
-        </InfoSection>
-
-        <InfoSection title="Tips for Getting More Views on YouTube">
-          <p><strong className="text-foreground">Optimize your thumbnail.</strong> Your title and thumbnail work together — a compelling combo dramatically increases your click-through rate.</p>
-          <p><strong className="text-foreground">Post consistently.</strong> The algorithm favors channels that upload on a regular schedule. Pick a pace you can maintain.</p>
-          <p><strong className="text-foreground">Hook viewers in the first 5 seconds.</strong> Retention is king. Start with the most interesting part of your video to keep people watching.</p>
-          <p><strong className="text-foreground">Use keywords naturally.</strong> Include your target keyword in the title, description, and tags — but never stuff them unnaturally.</p>
-        </InfoSection>
+      <div className="mt-20">
+        <SeoContent />
       </div>
 
       {/* Footer */}
