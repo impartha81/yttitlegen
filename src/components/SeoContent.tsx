@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Link } from "react-router-dom";
 import {
   Sparkles,
   Zap,
@@ -29,6 +30,7 @@ import {
   Tags,
   Image as ImageIcon,
   ArrowRight,
+  Search as SearchIcon,
 } from "lucide-react";
 
 const examples: { icon: React.ElementType; category: string; titles: string[] }[] = [
@@ -130,11 +132,17 @@ const faqs = [
 ];
 
 const relatedTools = [
+  {
+    icon: SearchIcon,
+    name: "YouTube Keyword Generator",
+    desc: "Find high-ranking long-tail keywords, questions, and SEO tags.",
+    href: "/youtube-keyword-generator",
+  },
   { icon: FileText, name: "YouTube Description Generator", desc: "Write keyword-rich descriptions in seconds." },
   { icon: Hash, name: "YouTube Hashtag Generator", desc: "Find trending hashtags that boost reach." },
   { icon: Tags, name: "YouTube Tag Generator", desc: "Generate SEO tags that help you rank faster." },
   { icon: ImageIcon, name: "Thumbnail Title Analyzer", desc: "Score your thumbnail and title combo." },
-];
+] as { icon: React.ElementType; name: string; desc: string; href?: string }[];
 
 const trustItems = [
   { icon: Sparkles, label: "Free to use", desc: "Unlimited generations, forever." },
