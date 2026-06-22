@@ -333,6 +333,51 @@ const SeoContent = () => {
         </div>
       </SectionCard>
 
+      {/* Related Tools */}
+      <SectionCard>
+        <Heading2>Related Tools</Heading2>
+        <p className="mt-4 text-base text-foreground/70">More free tools to optimize every part of your YouTube workflow.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {relatedTools.map(({ icon: Icon, name, desc, href }) => {
+            const inner = (
+              <>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <Icon size={20} />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-foreground">{name}</h3>
+                  <p className="mt-0.5 text-sm text-foreground/70 leading-snug">{desc}</p>
+                </div>
+                {href ? (
+                  <ArrowRight size={16} className="ml-auto shrink-0 text-accent transition group-hover:translate-x-0.5" />
+                ) : (
+                  <Clock size={16} className="ml-auto shrink-0 text-accent/70" aria-label="Coming soon" />
+                )}
+              </>
+            );
+            return href ? (
+              <Link
+                key={name}
+                to={href}
+                className="group flex items-center gap-4 rounded-2xl border border-border/40 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-12px_hsl(var(--primary)/0.2)]"
+              >
+                {inner}
+              </Link>
+            ) : (
+              <div
+                key={name}
+                className="group flex items-center gap-4 rounded-2xl border border-border/40 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-12px_hsl(var(--primary)/0.2)]"
+              >
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-accent/80 text-center">
+          More tools coming soon
+        </p>
+      </SectionCard>
+
       {/* Popular Title Examples */}
       <SectionCard>
         <Heading2>Popular Title Examples by Niche</Heading2>
@@ -420,28 +465,6 @@ const SeoContent = () => {
         </p>
       </section>
 
-      {/* Related Tools */}
-      <SectionCard>
-        <Heading2>Related Tools</Heading2>
-        <p className="mt-4 text-base text-foreground/70">More free tools to optimize every part of your YouTube workflow.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {relatedTools.map(({ icon: Icon, name, desc }) => (
-            <div key={name} className="group flex items-center gap-4 rounded-2xl border border-border/40 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-12px_hsl(var(--primary)/0.2)]">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-                <Icon size={20} />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-foreground">{name}</h3>
-                <p className="mt-0.5 text-sm text-foreground/70 leading-snug">{desc}</p>
-              </div>
-              <Clock size={16} className="ml-auto shrink-0 text-accent/70" aria-label="Coming soon" />
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-accent/80 text-center">
-          More tools coming soon
-        </p>
-      </SectionCard>
     </div>
   );
 };
