@@ -40,8 +40,9 @@ const Index = () => {
         <div className="rounded-[2.5rem] border border-white bg-white/80 backdrop-blur-xl p-8 shadow-[0_30px_60px_-12px_hsl(var(--primary)/0.18)] ring-1 ring-border/30">
           <div className="space-y-6">
             <div className="space-y-2">
-              <label className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Video Topic</label>
+              <label htmlFor="video-topic" className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Video Topic</label>
               <input
+                id="video-topic"
                 type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
@@ -51,9 +52,10 @@ const Index = () => {
               />
             </div>
             <div className="space-y-2">
-              <label className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Category</label>
+              <label htmlFor="video-category" className="ml-1 block text-xs font-bold uppercase tracking-widest text-foreground/60">Category</label>
               <div className="relative">
                 <select
+                  id="video-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full rounded-2xl border border-border/50 bg-card px-5 py-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent transition appearance-none shadow-[inset_0_2px_4px_hsl(var(--primary)/0.03)]"
