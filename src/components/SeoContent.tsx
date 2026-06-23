@@ -138,7 +138,7 @@ const relatedTools = [
     desc: "Find high-ranking long-tail keywords, questions, and SEO tags.",
     href: "/youtube-keyword-generator",
   },
-  { icon: FileText, name: "YouTube Description Generator", desc: "Write keyword-rich descriptions in seconds." },
+  { icon: FileText, name: "YouTube Description Generator", desc: "Write keyword-rich descriptions in seconds.", href: "/youtube-description-generator" },
   { icon: Hash, name: "YouTube Hashtag Generator", desc: "Find trending hashtags that boost reach." },
   { icon: Tags, name: "YouTube Tag Generator", desc: "Generate SEO tags that help you rank faster." },
   { icon: ImageIcon, name: "Thumbnail Title Analyzer", desc: "Score your thumbnail and title combo." },
