@@ -19,6 +19,7 @@ import {
   ListOrdered,
 } from "lucide-react";
 import { generateDescription, type DescriptionResults } from "@/lib/descriptionGenerator";
+import RelatedToolsBar from "@/components/RelatedToolsBar";
 
 const categories = [
   "Gaming",
@@ -65,7 +66,10 @@ const faqs = [
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-description-generator";
 const PAGE_TITLE = "Free YouTube Description Generator – AI Video Descriptions";
 const PAGE_DESC =
-  "Generate SEO-optimized YouTube descriptions in seconds. Free AI tool that writes keyword-rich video descriptions, chapters, hashtags, and tags to rank higher on YouTube.";
+  "Use our free YouTube Description Generator to create SEO-optimized video descriptions with chapters, hashtags, and tags in seconds — built to help YouTube videos rank higher and earn more views.";
+const PAGE_KEYWORDS =
+  "youtube description generator, free youtube description generator, ai youtube description generator, youtube video description generator, seo youtube description, youtube description writer, youtube description maker";
+const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
 const StatPill = ({ label, value }: { label: string; value: string | number }) => (
   <div className="rounded-2xl border border-border/40 bg-card p-4 text-center">
@@ -159,6 +163,8 @@ const DescriptionGenerator = () => {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: "YouTube Description Generator",
+      description: PAGE_DESC,
+      url: CANONICAL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -183,24 +189,44 @@ const DescriptionGenerator = () => {
       { "@type": "ListItem", position: 2, name: "YouTube Description Generator", item: CANONICAL },
     ],
   };
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: PAGE_TITLE,
+    description: PAGE_DESC,
+    url: CANONICAL,
+    inLanguage: "en",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "YouTube Title Generator",
+      url: "https://yttitlegen.lovable.app/",
+    },
+    primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
+    breadcrumb: breadcrumbSchema,
+    about: { "@type": "Thing", name: "YouTube Description Generator" },
+  };
 
   return (
     <div className="min-h-screen bg-background pb-32 md:pb-16">
       <Helmet>
         <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESC} />
+        <meta name="keywords" content={PAGE_KEYWORDS} />
         <link rel="canonical" href={CANONICAL} />
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:description" content={PAGE_DESC} />
         <meta property="og:url" content={CANONICAL} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="YouTube Title Generator" />
+        <meta property="og:site_name" content="YouTube Description Generator" />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={PAGE_TITLE} />
         <meta name="twitter:description" content={PAGE_DESC} />
+        <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
       </Helmet>
 
       <nav className="mx-auto max-w-3xl px-4 pt-8 text-xs text-foreground/60" aria-label="Breadcrumb">
@@ -341,6 +367,8 @@ const DescriptionGenerator = () => {
           <ListBlock title="SEO Tags" icon={Tags} items={results.tags} />
         </div>
       )}
+
+      <RelatedToolsBar currentHref="/youtube-description-generator" />
 
       <article className="mx-auto max-w-3xl px-4 mt-16 space-y-12">
         <section className="rounded-[2rem] border border-white bg-white/70 backdrop-blur-xl p-8 md:p-10 shadow-[0_25px_50px_-20px_hsl(var(--accent)/0.18)]">

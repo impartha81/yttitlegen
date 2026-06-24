@@ -29,6 +29,7 @@ import {
   Film,
 } from "lucide-react";
 import { generateKeywords, type KeywordResults } from "@/lib/keywordGenerator";
+import RelatedToolsBar from "@/components/RelatedToolsBar";
 
 const categories = [
   "Gaming",
@@ -400,6 +401,8 @@ const KeywordGenerator = () => {
           <ResultBlock title="10 SEO Tags" icon={Tags} keywords={results.tags} />
         </div>
       )}
+
+      <RelatedToolsBar currentHref="/youtube-keyword-generator" />
 
       {/* CONTENT — 1200+ words */}
       <article className="mx-auto max-w-3xl px-4 mt-16 space-y-12">

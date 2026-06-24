@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { generateTitles } from "@/lib/titleGenerator";
 import TitleCard from "@/components/TitleCard";
 import SeoContent from "@/components/SeoContent";
+import RelatedToolsBar from "@/components/RelatedToolsBar";
 
 const categories = ["Education", "Tech", "Vlog", "Finance", "Fitness", "Gaming"];
 
@@ -92,6 +93,8 @@ const Index = () => {
           </div>
         )}
       </div>
+
+      <RelatedToolsBar currentHref="/" />
 
       <div className="mt-20">
         <SeoContent />
