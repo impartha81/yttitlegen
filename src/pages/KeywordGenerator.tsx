@@ -250,7 +250,7 @@ const KeywordGenerator = () => {
         <meta property="og:description" content={PAGE_DESC} />
         <meta property="og:url" content={CANONICAL} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="YouTube Title Generator" />
+        <meta property="og:site_name" content="YouTube Keyword Generator" />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={PAGE_TITLE} />

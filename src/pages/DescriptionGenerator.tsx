@@ -46,29 +46,29 @@ const faqs = [
     a: "A YouTube Description Generator is a free AI-powered tool that writes keyword-rich, SEO-optimized video descriptions in seconds. It builds a complete description with an intro hook, value statements, chapter timestamps, a call-to-action, related video links, and hashtags — everything YouTube's algorithm needs to rank your video.",
   },
   {
-    q: "Why does the YouTube description matter?",
-    a: "Your description is one of the strongest ranking signals YouTube uses to understand what your video is about. A well-written, keyword-rich description helps your video appear in search, suggested videos, and Google search results — driving more views without paid promotion.",
+    q: "How does a YouTube description help SEO?",
+    a: "Your YouTube description is one of the strongest ranking signals YouTube and Google use to understand a video. A keyword-rich, well-structured description helps your video surface in YouTube search, suggested videos, and Google web search — driving organic views without paid promotion.",
+  },
+  {
+    q: "How long should a YouTube description be?",
+    a: "Aim for 200–400 words. Put your main keyword and a strong hook in the first 1–2 lines (the part shown above the fold), then add value statements, chapter timestamps, links, a CTA, and 3–5 hashtags. YouTube allows up to 5,000 characters — use that space wisely.",
+  },
+  {
+    q: "Can I generate descriptions for YouTube Shorts?",
+    a: "Yes. Just pick the Shorts category and the generator will produce a punchy, mobile-first description with trending hashtags and CTAs optimized for vertical video and the Shorts feed.",
   },
   {
     q: "Is this tool free?",
     a: "Yes — 100% free with no signup, no credit card, and no limits. Generate as many YouTube descriptions as you want for any topic, niche, or category.",
-  },
-  {
-    q: "Does it work for YouTube Shorts?",
-    a: "Absolutely. Just pick the Shorts category and the generator will produce a punchy, mobile-friendly description with the right hashtags and CTAs for vertical video.",
-  },
-  {
-    q: "Can I edit the generated description?",
-    a: "Of course. Every generated description is a starting point — copy it, paste it into YouTube Studio, and tweak it to match your personal voice and channel branding.",
   },
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-description-generator";
 const PAGE_TITLE = "Free YouTube Description Generator – AI Video Descriptions";
 const PAGE_DESC =
-  "Use our free YouTube Description Generator to create SEO-optimized video descriptions with chapters, hashtags, and tags in seconds — built to help YouTube videos rank higher and earn more views.";
+  "Generate SEO-friendly YouTube video descriptions instantly with our free AI YouTube Description Generator. Improve rankings, engagement, and discoverability.";
 const PAGE_KEYWORDS =
-  "youtube description generator, free youtube description generator, ai youtube description generator, youtube video description generator, seo youtube description, youtube description writer, youtube description maker";
+  "youtube description generator, ai youtube description generator, youtube seo description tool, free youtube description generator";
 const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
 const StatPill = ({ label, value }: { label: string; value: string | number }) => (
@@ -198,7 +198,7 @@ const DescriptionGenerator = () => {
     inLanguage: "en",
     isPartOf: {
       "@type": "WebSite",
-      name: "YouTube Title Generator",
+      name: "YouTube Description Generator",
       url: "https://yttitlegen.lovable.app/",
     },
     primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
