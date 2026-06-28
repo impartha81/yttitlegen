@@ -13,7 +13,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HOST = "yttitlegen.lovable.app";
-const KEY = "4d6864fcc878c7482ed848bc03b84a34";
+const KEY = "d194bc63df7e4b9ca91b8882493b7cb8";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINT = "https://api.indexnow.org/IndexNow";
 
