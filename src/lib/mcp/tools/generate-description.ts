@@ -19,7 +19,7 @@ export default defineTool({
     const results = generateDescription(topic, category);
     return {
       content: [{ type: "text", text: results.description }],
-      structuredContent: results,
+      structuredContent: { ...results } as Record<string, unknown>,
     };
   },
 });

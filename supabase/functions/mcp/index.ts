@@ -268,7 +268,7 @@ ${results.tags.map((k) => `- ${k}`).join("\n")}`
     ].join("\n");
     return {
       content: [{ type: "text", text }],
-      structuredContent: results
+      structuredContent: { ...results }
     };
   }
 });
@@ -397,7 +397,7 @@ var generate_description_default = defineTool3({
     const results = generateDescription(topic, category);
     return {
       content: [{ type: "text", text: results.description }],
-      structuredContent: results
+      structuredContent: { ...results }
     };
   }
 });

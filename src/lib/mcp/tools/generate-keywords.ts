@@ -26,7 +26,7 @@ export default defineTool({
     ].join("\n");
     return {
       content: [{ type: "text", text }],
-      structuredContent: results,
+      structuredContent: { ...results } as Record<string, unknown>,
     };
   },
 });
