@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "youtube-title-generator-mcp",
+      "version": "0.1.0",
+      "title": "YouTube Title Generator MCP"
+    },
+    "tools": [
+      {
+        "name": "generate_youtube_titles",
+        "title": "Generate YouTube titles",
+        "description": "Generate 10 SEO-friendly, click-worthy YouTube video title ideas for a given topic and category.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The video topic, e.g. 'React Hooks' or 'Morning Routine'."
+            },
+            "category": {
+              "default": "Education",
+              "description": "Video category used to select the title style.",
+              "type": "string",
+              "enum": [
+                "Education",
+                "Tech",
+                "Vlog",
+                "Finance",
+                "Fitness",
+                "Gaming"
+              ]
+            }
+          },
+          "required": [
+            "topic"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "generate_youtube_keywords",
+        "title": "Generate YouTube keywords",
+        "description": "Generate long-tail keywords, question keywords, trending terms, Shorts keywords, and tags for a YouTube video topic.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The video topic to build keywords around."
+            },
+            "category": {
+              "default": "Education",
+              "description": "Video category, e.g. Education, Tech, Vlog, Finance, Fitness, Gaming.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "topic"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "generate_youtube_description",
+        "title": "Generate YouTube description",
+        "description": "Generate a full SEO-optimized YouTube video description including chapters, hashtags, and tags for a given topic and category.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The video topic."
+            },
+            "category": {
+              "default": "Education",
+              "description": "Video category (e.g. Education, Tech, Vlog, Finance, Fitness, Gaming).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "topic"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
