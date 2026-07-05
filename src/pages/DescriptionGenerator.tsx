@@ -64,9 +64,9 @@ const faqs = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-description-generator";
-const PAGE_TITLE = "Free YouTube Description Generator – AI Video Descriptions";
+const PAGE_TITLE = "YouTube Description Generator — SEO Video Descriptions";
 const PAGE_DESC =
-  "Generate SEO-friendly YouTube video descriptions instantly with our free AI YouTube Description Generator. Improve rankings, engagement, and discoverability.";
+  "Write SEO-optimized YouTube video descriptions with chapters, hashtags, and tags in seconds. Boost engagement and rankings with our free AI tool.";
 const PAGE_KEYWORDS =
   "youtube description generator, ai youtube description generator, youtube seo description tool, free youtube description generator";
 const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";

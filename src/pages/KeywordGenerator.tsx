@@ -81,9 +81,9 @@ const internalLinks = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-keyword-generator";
-const PAGE_TITLE = "Free AI YouTube Keyword Generator – Find High Ranking Keywords";
+const PAGE_TITLE = "YouTube Keyword Generator — Free SEO Keyword Research";
 const PAGE_DESC =
-  "Generate long-tail YouTube keywords instantly. Discover SEO-friendly video keywords, YouTube Shorts keywords, tags, and content ideas to boost rankings and views.";
+  "Discover high-ranking YouTube keywords, long-tail phrases, tags, and Shorts ideas free. Grow views with data-driven YouTube keyword research today.";
 const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
 const KeywordItem = ({ keyword, index }: { keyword: string; index: number }) => {
