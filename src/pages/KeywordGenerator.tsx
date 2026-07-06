@@ -525,6 +525,8 @@ const KeywordGenerator = () => {
         </p>
       </footer>
 
+      <SiteFooter />
+
       {/* Sticky mobile generate button */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border/40 bg-background/95 backdrop-blur-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-10px_hsl(var(--primary)/0.25)]">
         <button

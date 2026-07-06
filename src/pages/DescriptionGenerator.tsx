@@ -453,6 +453,7 @@ const DescriptionGenerator = () => {
           </div>
         </section>
       </article>
+      <SiteFooter />
     </div>
   );
 };
