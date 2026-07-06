@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { generateTitles } from "@/lib/titleGenerator";
 import TitleCard from "@/components/TitleCard";
 import SeoContent from "@/components/SeoContent";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
+import SiteFooter from "@/components/SiteFooter";
 
 const categories = ["Education", "Tech", "Vlog", "Finance", "Fitness", "Gaming"];
 
@@ -19,6 +21,18 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "YouTube Title Generator — Free AI Titles That Rank",
+          description: "Create click-worthy YouTube titles in seconds with our free YouTube Title Generator. Boost CTR, views, and search rankings — no signup required.",
+          url: "https://yttitlegen.lovable.app/",
+          inLanguage: "en",
+          isPartOf: { "@type": "WebSite", name: "YouTube Title Generator", url: "https://yttitlegen.lovable.app/" },
+          publisher: { "@type": "Organization", name: "BizinessInfo", url: "https://yttitlegen.lovable.app/" },
+        })}</script>
+      </Helmet>
       <div className="mx-auto max-w-2xl px-4 pt-16 pb-12 text-center md:pt-24">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary shadow-[0_4px_12px_hsl(var(--primary)/0.08)]">
           <span className="flex h-2 w-2 rounded-full bg-accent animate-pulse" />
@@ -101,11 +115,7 @@ const Index = () => {
       </div>
 
       {/* Footer */}
-      <footer className="py-10 text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-accent/80">
-          YouTube Title Generator — Built to help creators grow
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };
