@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { generateDescription, type DescriptionResults } from "@/lib/descriptionGenerator";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
+import SiteFooter from "@/components/SiteFooter";
 
 const categories = [
   "Gaming",
