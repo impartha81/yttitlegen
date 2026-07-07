@@ -47,10 +47,9 @@ const RelatedToolsBar = ({ currentHref }: Props) => {
           video rankings and increase views.
         </p>
 
-        <nav aria-label="Related YouTube SEO tools" className="mt-5 -mx-6 md:-mx-8">
+        <nav aria-label="Related YouTube SEO tools" className="mt-5">
           <ul
-            className="flex flex-nowrap gap-2.5 overflow-x-auto px-6 md:px-8 pb-2 snap-x snap-mandatory scroll-smooth"
-            style={{ scrollbarWidth: "thin" }}
+            className="flex flex-wrap gap-2.5 px-6 md:px-8 pb-2"
           >
             {tools.map(({ name, short, href, icon: Icon }) => {
               const active = currentHref === href;
