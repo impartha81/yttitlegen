@@ -54,7 +54,7 @@ const RelatedToolsBar = ({ currentHref }: Props) => {
             {tools.map(({ name, short, href, icon: Icon }) => {
               const active = currentHref === href;
               return (
-                <li key={name} className="snap-start shrink-0">
+                <li key={name} className="shrink-0">
                   <Link
                     to={href}
                     aria-label={name}
