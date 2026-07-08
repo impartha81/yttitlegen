@@ -13,6 +13,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import TermsOfService from "./pages/TermsOfService.tsx";
 import Disclaimer from "./pages/Disclaimer.tsx";
 import ChannelNameGenerator from "./pages/ChannelNameGenerator.tsx";
+import ScriptGenerator from "./pages/ScriptGenerator.tsx";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
         <Route path="/youtube-keyword-generator" element={<KeywordGenerator />} />
         <Route path="/youtube-description-generator" element={<DescriptionGenerator />} />
         <Route path="/youtube-channel-name-generator" element={<ChannelNameGenerator />} />
+        <Route path="/youtube-script-generator" element={<ScriptGenerator />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
