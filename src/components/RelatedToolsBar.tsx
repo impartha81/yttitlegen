@@ -7,6 +7,7 @@ import {
   Tags,
   Film,
   User,
+  ScrollText,
 } from "lucide-react";
 
 type Tool = {
@@ -23,7 +24,8 @@ const tools: Tool[] = [
   { name: "YouTube Hashtag Generator", short: "Hashtag Generator", href: "/", icon: Hash },
   { name: "YouTube Tag Generator", short: "Tag Generator", href: "/", icon: Tags },
   { name: "YouTube Shorts Title Generator", short: "Shorts Title Generator", href: "/", icon: Film },
-  { name: "YouTube Channel Name Generator", short: "Channel Name Generator", href: "/", icon: User },
+  { name: "YouTube Channel Name Generator", short: "Channel Name Generator", href: "/youtube-channel-name-generator", icon: User },
+  { name: "YouTube Script Generator", short: "Script Generator", href: "/youtube-script-generator", icon: ScrollText },
 ];
 
 type Props = { currentHref?: string };
