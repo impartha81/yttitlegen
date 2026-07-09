@@ -21,7 +21,7 @@ const tools: Tool[] = [
   { name: "YouTube Title Generator", short: "Title Generator", href: "/", icon: Sparkles },
   { name: "YouTube Description Generator", short: "Description Generator", href: "/youtube-description-generator", icon: FileText },
   { name: "YouTube Keyword Generator", short: "Keyword Generator", href: "/youtube-keyword-generator", icon: Search },
-  { name: "YouTube Hashtag Generator", short: "Hashtag Generator", href: "/", icon: Hash },
+  { name: "YouTube Hashtag Generator", short: "Hashtag Generator", href: "/youtube-hashtag-generator", icon: Hash },
   { name: "YouTube Tag Generator", short: "Tag Generator", href: "/", icon: Tags },
   { name: "YouTube Shorts Title Generator", short: "Shorts Title Generator", href: "/", icon: Film },
   { name: "YouTube Channel Name Generator", short: "Channel Name Generator", href: "/youtube-channel-name-generator", icon: User },
