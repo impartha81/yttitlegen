@@ -32,7 +32,7 @@ const Contact = () => (
     </p>
     <h2>Try the tools</h2>
     <p>
-      While you're here, take our free tools for a spin: <Link to="/">Title Generator</Link>,{" "}
+      While you're here, take our free tools for a spin: <Link to="/youtube-title-generator">Title Generator</Link>,{" "}
       <Link to="/youtube-keyword-generator">Keyword Generator</Link>, and{" "}
       <Link to="/youtube-description-generator">Description Generator</Link>.
     </p>

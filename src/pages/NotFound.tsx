@@ -15,7 +15,6 @@ const NotFound = () => {
         <title>Page Not Found (404) — YouTube Title Generator</title>
         <meta name="description" content="The page you're looking for doesn't exist. Head back to the YouTube Title Generator homepage to create viral titles, keywords, and descriptions." />
         <meta name="robots" content="noindex,follow" />
-        <link rel="canonical" href="https://yttitlegen.lovable.app/404" />
         <meta property="og:title" content="Page Not Found (404) — YouTube Title Generator" />
         <meta property="og:description" content="This page isn't available. Return to the YouTube Title Generator to keep creating SEO-friendly titles and descriptions." />
         <meta property="og:url" content="https://yttitlegen.lovable.app/404" />

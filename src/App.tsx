@@ -16,6 +16,9 @@ import ChannelNameGenerator from "./pages/ChannelNameGenerator.tsx";
 import ScriptGenerator from "./pages/ScriptGenerator.tsx";
 import HashtagGenerator from "./pages/HashtagGenerator.tsx";
 import MoneyCalculator from "./pages/MoneyCalculator.tsx";
+import TitleGenerator from "./pages/TitleGenerator.tsx";
+import Blog from "./pages/Blog.tsx";
+import BlogPost from "./pages/BlogPost.tsx";
 
 const queryClient = new QueryClient();
 
@@ -27,12 +30,15 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+        <Route path="/youtube-title-generator" element={<TitleGenerator />} />
         <Route path="/youtube-keyword-generator" element={<KeywordGenerator />} />
         <Route path="/youtube-description-generator" element={<DescriptionGenerator />} />
         <Route path="/youtube-channel-name-generator" element={<ChannelNameGenerator />} />
         <Route path="/youtube-script-generator" element={<ScriptGenerator />} />
         <Route path="/youtube-hashtag-generator" element={<HashtagGenerator />} />
         <Route path="/youtube-money-calculator" element={<MoneyCalculator />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

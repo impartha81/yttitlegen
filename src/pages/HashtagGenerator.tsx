@@ -22,6 +22,7 @@ import {
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import { generateHashtags, type HashtagResults } from "@/lib/hashtagGenerator";
+import { getPageSeo } from "@/lib/seo";
 
 const categories = [
   "Gaming",
@@ -67,9 +68,8 @@ const audiences = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-hashtag-generator";
-const PAGE_TITLE = "YouTube Hashtag Generator – Free AI Hashtag Tool";
-const PAGE_DESC =
-  "Generate relevant, trending, and SEO-friendly YouTube hashtags instantly with our free AI YouTube Hashtag Generator. Improve reach, discoverability, and video rankings.";
+const PAGE_TITLE = getPageSeo("/youtube-hashtag-generator")!.title;
+const PAGE_DESC = getPageSeo("/youtube-hashtag-generator")!.description;
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
@@ -590,7 +590,7 @@ const HashtagGenerator = () => {
             <li>Mix trending, niche, broad, and Shorts tags — don't stack one category only.</li>
             <li>Match hashtags to the exact video topic, not the whole channel.</li>
             <li>Pair hashtags with a strong{" "}
-              <Link to="/" className="text-accent hover:underline">
+              <Link to="/youtube-title-generator" className="text-accent hover:underline">
                 YouTube title
               </Link>{" "}
               and{" "}

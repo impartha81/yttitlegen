@@ -21,11 +21,11 @@ import {
 } from "lucide-react";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
+import { getPageSeo } from "@/lib/seo";
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-money-calculator";
-const PAGE_TITLE = "YouTube Money Calculator – Estimate YouTube Earnings Free";
-const PAGE_DESC =
-  "Estimate YouTube earnings instantly with our free YouTube Money Calculator. Calculate revenue using views, CPM, or RPM and learn how YouTube monetization works.";
+const PAGE_TITLE = getPageSeo("/youtube-money-calculator")!.title;
+const PAGE_DESC = getPageSeo("/youtube-money-calculator")!.description;
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
@@ -697,7 +697,7 @@ Daily: ${format(results.daily, results.symbol)}`;
             <li>Publish videos over 8 minutes to enable mid-roll ads.</li>
             <li>Target Tier 1 country audiences with English-language content.</li>
             <li>Move into higher-CPM sub-niches (finance, tech, business).</li>
-            <li>Write click-worthy titles with our{" "}<Link to="/" className="text-primary underline">YouTube Title Generator</Link>.</li>
+            <li>Write click-worthy titles with our{" "}<Link to="/youtube-title-generator" className="text-primary underline">YouTube Title Generator</Link>.</li>
             <li>Craft SEO descriptions with our{" "}<Link to="/youtube-description-generator" className="text-primary underline">Description Generator</Link>.</li>
             <li>Improve retention with tight, story-driven{" "}<Link to="/youtube-script-generator" className="text-primary underline">video scripts</Link>.</li>
             <li>Add sponsorships, affiliate links, memberships, and merch — AdSense alone is rarely enough.</li>

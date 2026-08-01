@@ -1,3 +1,4 @@
+import { getPageSeo } from "@/lib/seo";
 import { useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -62,9 +63,8 @@ const languages = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-script-generator";
-const PAGE_TITLE = "YouTube Script Generator – Free AI Video Script Tool";
-const PAGE_DESC =
-  "Generate professional YouTube video scripts instantly with our free AI YouTube Script Generator. Create engaging intros, hooks, and complete scripts for any niche.";
+const PAGE_TITLE = getPageSeo("/youtube-script-generator")!.title;
+const PAGE_DESC = getPageSeo("/youtube-script-generator")!.description;
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
@@ -429,7 +429,7 @@ const ScriptGenerator = () => {
           </p>
           <p className="mt-4 leading-relaxed">
             Pair this tool with our{" "}
-            <Link to="/" className="text-primary underline">YouTube Title Generator</Link>,{" "}
+            <Link to="/youtube-title-generator" className="text-primary underline">YouTube Title Generator</Link>,{" "}
             <Link to="/youtube-description-generator" className="text-primary underline">Description Generator</Link>,
             and{" "}
             <Link to="/youtube-keyword-generator" className="text-primary underline">Keyword Generator</Link>{" "}

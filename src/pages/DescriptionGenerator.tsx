@@ -21,6 +21,7 @@ import {
 import { generateDescription, type DescriptionResults } from "@/lib/descriptionGenerator";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
+import { getPageSeo } from "@/lib/seo";
 
 const categories = [
   "Gaming",
@@ -65,9 +66,8 @@ const faqs = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-description-generator";
-const PAGE_TITLE = "YouTube Description Generator — SEO Video Descriptions";
-const PAGE_DESC =
-  "Write SEO-optimized YouTube video descriptions with chapters, hashtags, and tags in seconds. Boost engagement and rankings with our free AI tool.";
+const PAGE_TITLE = getPageSeo("/youtube-description-generator")!.title;
+const PAGE_DESC = getPageSeo("/youtube-description-generator")!.description;
 const PAGE_KEYWORDS =
   "youtube description generator, ai youtube description generator, youtube seo description tool, free youtube description generator";
 const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
@@ -415,7 +415,7 @@ const DescriptionGenerator = () => {
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Link
-              to="/"
+              to="/youtube-title-generator"
               className="group flex items-center gap-4 rounded-2xl border border-border/40 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-12px_hsl(var(--primary)/0.2)]"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">

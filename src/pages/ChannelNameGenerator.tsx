@@ -1,3 +1,4 @@
+import { getPageSeo } from "@/lib/seo";
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -55,9 +56,8 @@ const styles: ChannelStyle[] = [
 ];
 
 const CANONICAL = "https://yttitlegen.lovable.app/youtube-channel-name-generator";
-const PAGE_TITLE = "YouTube Channel Name Generator – Free AI Name Ideas";
-const PAGE_DESC =
-  "Generate creative, catchy, and unique YouTube channel names instantly with our free AI YouTube Channel Name Generator. Perfect for every niche.";
+const PAGE_TITLE = getPageSeo("/youtube-channel-name-generator")!.title;
+const PAGE_DESC = getPageSeo("/youtube-channel-name-generator")!.description;
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
 
