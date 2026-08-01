@@ -1,8 +1,9 @@
 import type { BlogPost } from "./blogTypes";
+import { postsPart1 } from "./posts-part1";
 
 export type { BlogPost, BlogFaq, BlogSection } from "./blogTypes";
 
-export const blogPosts: BlogPost[] = [
+const corePosts: BlogPost[] = [
   {
     slug: "youtube-title-formulas-that-raise-ctr",
     title: "7 YouTube Title Formulas That Raise Click-Through Rate",
@@ -285,4 +286,11 @@ export const blogPosts: BlogPost[] = [
       { to: "/youtube-money-calculator", label: "YouTube Money Calculator" },
     ],
   },
+];
+/** Extra guides that do not overlap with the core posts above. */
+const extraSlugs = ["youtube-hashtags-and-tags-explained", "youtube-shorts-growth-strategy"];
+
+export const blogPosts: BlogPost[] = [
+  ...corePosts,
+  ...postsPart1.filter((p) => extraSlugs.includes(p.slug)),
 ];
