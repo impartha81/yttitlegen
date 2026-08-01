@@ -23,7 +23,7 @@ const About = () => (
     </p>
     <h2>What we build</h2>
     <ul>
-      <li><Link to="/">YouTube Title Generator</Link> — instant, click-worthy, SEO-friendly titles.</li>
+      <li><Link to="/youtube-title-generator">YouTube Title Generator</Link> — instant, click-worthy, SEO-friendly titles.</li>
       <li><Link to="/youtube-keyword-generator">YouTube Keyword Generator</Link> — long-tail keyword research.</li>
       <li><Link to="/youtube-description-generator">YouTube Description Generator</Link> — full descriptions with chapters and tags.</li>
     </ul>

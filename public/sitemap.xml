@@ -6,17 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://yttitlegen.lovable.app/youtube-title-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yttitlegen.lovable.app/youtube-keyword-generator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yttitlegen.lovable.app/youtube-description-generator</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yttitlegen.lovable.app/youtube-channel-name-generator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,9 +31,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://yttitlegen.lovable.app/youtube-channel-name-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yttitlegen.lovable.app/youtube-money-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yttitlegen.lovable.app/about</loc>
@@ -59,5 +69,35 @@
     <loc>https://yttitlegen.lovable.app/disclaimer</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog/youtube-title-formulas-that-raise-ctr</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog/youtube-keyword-research-that-finds-demand</loc>
+    <lastmod>2026-07-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog/youtube-descriptions-chapters-and-retention</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog/youtube-hashtags-and-tags-explained</loc>
+    <lastmod>2026-07-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yttitlegen.lovable.app/blog/youtube-shorts-growth-strategy</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

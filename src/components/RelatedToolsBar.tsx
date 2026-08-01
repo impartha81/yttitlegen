@@ -4,8 +4,8 @@ import {
   FileText,
   Search,
   Hash,
-  Tags,
-  Film,
+  DollarSign,
+  BookOpen,
   User,
   ScrollText,
 } from "lucide-react";
@@ -18,14 +18,14 @@ type Tool = {
 };
 
 const tools: Tool[] = [
-  { name: "YouTube Title Generator", short: "Title Generator", href: "/", icon: Sparkles },
+  { name: "YouTube Title Generator", short: "Title Generator", href: "/youtube-title-generator", icon: Sparkles },
   { name: "YouTube Description Generator", short: "Description Generator", href: "/youtube-description-generator", icon: FileText },
   { name: "YouTube Keyword Generator", short: "Keyword Generator", href: "/youtube-keyword-generator", icon: Search },
   { name: "YouTube Hashtag Generator", short: "Hashtag Generator", href: "/youtube-hashtag-generator", icon: Hash },
-  { name: "YouTube Tag Generator", short: "Tag Generator", href: "/", icon: Tags },
-  { name: "YouTube Shorts Title Generator", short: "Shorts Title Generator", href: "/", icon: Film },
   { name: "YouTube Channel Name Generator", short: "Channel Name Generator", href: "/youtube-channel-name-generator", icon: User },
   { name: "YouTube Script Generator", short: "Script Generator", href: "/youtube-script-generator", icon: ScrollText },
+  { name: "YouTube Money Calculator", short: "Money Calculator", href: "/youtube-money-calculator", icon: DollarSign },
+  { name: "YouTube Growth Blog", short: "Growth Blog", href: "/blog", icon: BookOpen },
 ];
 
 type Props = { currentHref?: string };
@@ -44,9 +44,8 @@ const RelatedToolsBar = ({ currentHref }: Props) => {
           Related YouTube SEO Tools
         </h2>
         <p className="mt-3 text-sm md:text-base text-foreground/70 leading-relaxed">
-          Explore our free YouTube SEO tools including YouTube Title Generator, YouTube Keyword Generator,
-          YouTube Description Generator, YouTube Hashtag Generator, and YouTube Tag Generator to improve
-          video rankings and increase views.
+          Explore the rest of the free suite — title, keyword, description, hashtag, channel name and script
+          generators plus the earnings calculator — or read the growth blog for the strategy behind them.
         </p>
 
         <nav aria-label="Related YouTube SEO tools" className="mt-5">

@@ -4,14 +4,19 @@ const linkGroups = [
   {
     heading: "Tools",
     links: [
-      { to: "/", label: "YouTube Title Generator" },
+      { to: "/youtube-title-generator", label: "YouTube Title Generator" },
       { to: "/youtube-keyword-generator", label: "YouTube Keyword Generator" },
       { to: "/youtube-description-generator", label: "YouTube Description Generator" },
+      { to: "/youtube-script-generator", label: "YouTube Script Generator" },
+      { to: "/youtube-hashtag-generator", label: "YouTube Hashtag Generator" },
+      { to: "/youtube-channel-name-generator", label: "YouTube Channel Name Generator" },
+      { to: "/youtube-money-calculator", label: "YouTube Money Calculator" },
     ],
   },
   {
     heading: "Company",
     links: [
+      { to: "/blog", label: "Blog" },
       { to: "/about", label: "About" },
       { to: "/contact", label: "Contact" },
     ],
