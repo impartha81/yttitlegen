@@ -14,8 +14,7 @@ interface BlogEntry {
 
 async function loadBlog(): Promise<BlogEntry[]> {
   try {
-    const modPath = "../src/data/blogPosts";
-    const mod = (await import(/* @vite-ignore */ modPath)) as { blogPosts?: BlogEntry[] };
+    const mod = (await import("../src/data/blogPosts")) as { blogPosts?: BlogEntry[] };
     return mod.blogPosts ?? [];
   } catch {
     return [];
