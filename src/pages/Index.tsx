@@ -5,7 +5,7 @@ import TitleGeneratorWidget from "@/components/TitleGeneratorWidget";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import { blogPosts } from "@/data/blogPosts";
-import { breadcrumbSchema, canonicalFor, faqSchema, getPageSeo, organizationSchema } from "@/lib/seo";
+import { breadcrumbSchema, canonicalFor, faqSchema, getPageSeo } from "@/lib/seo";
 
 const tools = [
   { to: "/youtube-title-generator", name: "Title Generator", copy: "Ten high-CTR title options for any topic, built on formulas that survive mobile truncation." },
