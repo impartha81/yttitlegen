@@ -1,24 +1,27 @@
+import { Suspense, lazy } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import KeywordGenerator from "./pages/KeywordGenerator.tsx";
-import DescriptionGenerator from "./pages/DescriptionGenerator.tsx";
-import About from "./pages/About.tsx";
-import Contact from "./pages/Contact.tsx";
-import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
-import TermsOfService from "./pages/TermsOfService.tsx";
-import Disclaimer from "./pages/Disclaimer.tsx";
-import ChannelNameGenerator from "./pages/ChannelNameGenerator.tsx";
-import ScriptGenerator from "./pages/ScriptGenerator.tsx";
-import HashtagGenerator from "./pages/HashtagGenerator.tsx";
-import MoneyCalculator from "./pages/MoneyCalculator.tsx";
-import TitleGenerator from "./pages/TitleGenerator.tsx";
-import Blog from "./pages/Blog.tsx";
-import BlogPost from "./pages/BlogPost.tsx";
+
+// Route-level code splitting: only the visited page's JS is downloaded.
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const KeywordGenerator = lazy(() => import("./pages/KeywordGenerator.tsx"));
+const DescriptionGenerator = lazy(() => import("./pages/DescriptionGenerator.tsx"));
+const About = lazy(() => import("./pages/About.tsx"));
+const Contact = lazy(() => import("./pages/Contact.tsx"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.tsx"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService.tsx"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer.tsx"));
+const ChannelNameGenerator = lazy(() => import("./pages/ChannelNameGenerator.tsx"));
+const ScriptGenerator = lazy(() => import("./pages/ScriptGenerator.tsx"));
+const HashtagGenerator = lazy(() => import("./pages/HashtagGenerator.tsx"));
+const MoneyCalculator = lazy(() => import("./pages/MoneyCalculator.tsx"));
+const TitleGenerator = lazy(() => import("./pages/TitleGenerator.tsx"));
+const Blog = lazy(() => import("./pages/Blog.tsx"));
+const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -28,6 +31,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
         <Route path="/youtube-title-generator" element={<TitleGenerator />} />
@@ -47,6 +51,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
