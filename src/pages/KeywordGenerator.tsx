@@ -252,7 +252,7 @@ const KeywordGenerator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-32 md:pb-16">
+    <main className="min-h-screen bg-background pb-32 md:pb-16">
       <Seo path="/youtube-keyword-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
 
 
@@ -531,7 +531,7 @@ const KeywordGenerator = () => {
           <Zap size={16} /> Generate Keywords
         </button>
       </div>
-    </div>
+    </main>
   );
 };
 

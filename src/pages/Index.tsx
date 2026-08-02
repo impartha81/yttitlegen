@@ -50,7 +50,7 @@ const Index = () => {
   const latest = blogPosts.slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         path="/"
         schemas={[
@@ -188,7 +188,7 @@ const Index = () => {
       </section>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

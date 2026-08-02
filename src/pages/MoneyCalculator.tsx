@@ -257,7 +257,7 @@ Daily: ${format(results.daily, results.symbol)}`;
   };
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-16">
       <Seo path="/youtube-money-calculator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
 
 
@@ -741,7 +741,7 @@ Daily: ${format(results.daily, results.symbol)}`;
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

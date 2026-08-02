@@ -10,7 +10,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <main className="flex min-h-screen items-center justify-center bg-muted">
       <Helmet>
         <title>Page Not Found (404) — YouTube Title Generator</title>
         <meta name="description" content="The page you're looking for doesn't exist. Head back to the YouTube Title Generator homepage to create viral titles, keywords, and descriptions." />
@@ -28,7 +28,7 @@ const NotFound = () => {
           Return to Home
         </a>
       </div>
-    </div>
+    </main>
   );
 };
 

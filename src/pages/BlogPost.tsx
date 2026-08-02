@@ -38,7 +38,7 @@ const BlogPost = () => {
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         path={path}
         title={post.title}
@@ -176,7 +176,7 @@ const BlogPost = () => {
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

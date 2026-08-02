@@ -245,7 +245,7 @@ const ScriptGenerator = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-16">
       <Seo path="/youtube-script-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
 
 
@@ -620,7 +620,7 @@ const ScriptGenerator = () => {
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

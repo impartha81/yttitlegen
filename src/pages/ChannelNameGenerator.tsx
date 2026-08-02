@@ -213,7 +213,7 @@ const ChannelNameGenerator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-16">
       <Seo path="/youtube-channel-name-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
 
 
@@ -554,7 +554,7 @@ const ChannelNameGenerator = () => {
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

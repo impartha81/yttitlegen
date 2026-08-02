@@ -42,7 +42,7 @@ const LegalPage = ({ title, description, path, heading, breadcrumbLabel, updated
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -87,7 +87,7 @@ const LegalPage = ({ title, description, path, heading, breadcrumbLabel, updated
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

@@ -304,7 +304,7 @@ const HashtagGenerator = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-16">
       <Seo path="/youtube-hashtag-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
 
 
@@ -716,7 +716,7 @@ const HashtagGenerator = () => {
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 
