@@ -1,6 +1,5 @@
 import { getPageSeo } from "@/lib/seo";
 import { useMemo, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Accordion,
@@ -21,6 +20,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import Seo from "@/components/Seo";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import {
@@ -224,13 +224,6 @@ const ScriptGenerator = () => {
       { "@type": "ListItem", position: 2, name: "YouTube Script Generator", item: CANONICAL },
     ],
   };
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "BizinessInfo",
-    url: "https://yttitlegen.lovable.app/",
-    logo: OG_IMAGE,
-  };
   const faqSchema = useMemo(
     () => ({
       "@context": "https://schema.org",
@@ -245,33 +238,9 @@ const ScriptGenerator = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-16">
-      <Helmet>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESC} />
-        <meta
-          name="keywords"
-          content="youtube script generator, ai youtube script generator, youtube script writer, video script generator, youtube content creator tool, youtube ai tools"
-        />
-        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
-        <link rel="canonical" href={CANONICAL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESC} />
-        <meta property="og:url" content={CANONICAL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="BizinessInfo" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:alt" content="YouTube Script Generator" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={PAGE_TITLE} />
-        <meta name="twitter:description" content={PAGE_DESC} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Helmet>
+    <main className="min-h-screen bg-background pb-16">
+      <Seo path="/youtube-script-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
+
 
       {/* Breadcrumb */}
       <nav
@@ -644,7 +613,7 @@ const ScriptGenerator = () => {
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

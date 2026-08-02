@@ -5,7 +5,7 @@ import TitleGeneratorWidget from "@/components/TitleGeneratorWidget";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import { blogPosts } from "@/data/blogPosts";
-import { breadcrumbSchema, canonicalFor, faqSchema, getPageSeo, organizationSchema } from "@/lib/seo";
+import { breadcrumbSchema, canonicalFor, faqSchema, getPageSeo } from "@/lib/seo";
 
 const tools = [
   { to: "/youtube-title-generator", name: "Title Generator", copy: "Ten high-CTR title options for any topic, built on formulas that survive mobile truncation." },
@@ -50,12 +50,11 @@ const Index = () => {
   const latest = blogPosts.slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         path="/"
         schemas={[
           webPageSchema,
-          organizationSchema,
           faqSchema(homeFaqs),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
         ]}
@@ -188,7 +187,7 @@ const Index = () => {
       </section>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

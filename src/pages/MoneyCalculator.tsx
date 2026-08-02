@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Accordion,
@@ -19,6 +18,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+import Seo from "@/components/Seo";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import { getPageSeo } from "@/lib/seo";
@@ -240,12 +240,6 @@ Daily: ${format(results.daily, results.symbol)}`;
       { "@type": "ListItem", position: 2, name: "YouTube Money Calculator", item: CANONICAL },
     ],
   };
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "BizinessInfo",
-    url: "https://yttitlegen.lovable.app/",
-  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -257,33 +251,9 @@ Daily: ${format(results.daily, results.symbol)}`;
   };
 
   return (
-    <div className="min-h-screen bg-background pb-16">
-      <Helmet>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESC} />
-        <meta
-          name="keywords"
-          content="youtube money calculator, youtube earnings calculator, youtube revenue calculator, youtube income calculator, cpm calculator, rpm calculator"
-        />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-        <link rel="canonical" href={CANONICAL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESC} />
-        <meta property="og:url" content={CANONICAL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="BizinessInfo" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:alt" content="YouTube Money Calculator" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={PAGE_TITLE} />
-        <meta name="twitter:description" content={PAGE_DESC} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(orgSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Helmet>
+    <main className="min-h-screen bg-background pb-16">
+      <Seo path="/youtube-money-calculator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
+
 
       <nav
         className="mx-auto max-w-3xl px-4 pt-8 text-xs text-foreground/60"
@@ -765,7 +735,7 @@ Daily: ${format(results.daily, results.symbol)}`;
       </article>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

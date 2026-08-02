@@ -26,7 +26,7 @@ const Blog = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         path={PATH}
         schemas={[
@@ -84,7 +84,7 @@ const Blog = () => {
 
       <RelatedToolsBar currentHref={PATH} />
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

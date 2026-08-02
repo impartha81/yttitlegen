@@ -54,7 +54,7 @@ const TitleGenerator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         path={PATH}
         schemas={[
@@ -130,7 +130,7 @@ const TitleGenerator = () => {
       </section>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 

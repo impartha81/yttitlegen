@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Check,
@@ -19,6 +18,7 @@ import {
   ListOrdered,
 } from "lucide-react";
 import { generateDescription, type DescriptionResults } from "@/lib/descriptionGenerator";
+import Seo from "@/components/Seo";
 import RelatedToolsBar from "@/components/RelatedToolsBar";
 import SiteFooter from "@/components/SiteFooter";
 import { getPageSeo } from "@/lib/seo";
@@ -208,27 +208,9 @@ const DescriptionGenerator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-32 md:pb-16">
-      <Helmet>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESC} />
-        <meta name="keywords" content={PAGE_KEYWORDS} />
-        <link rel="canonical" href={CANONICAL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESC} />
-        <meta property="og:url" content={CANONICAL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="YouTube Description Generator" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={PAGE_TITLE} />
-        <meta name="twitter:description" content={PAGE_DESC} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
-      </Helmet>
+    <main className="min-h-screen bg-background pb-32 md:pb-16">
+      <Seo path="/youtube-description-generator" schemas={[webPageSchema, softwareSchema, faqSchema, breadcrumbSchema]} />
+
 
       <nav className="mx-auto max-w-3xl px-4 pt-8 text-xs text-foreground/60" aria-label="Breadcrumb">
         <ol className="flex items-center gap-2">
@@ -454,7 +436,7 @@ const DescriptionGenerator = () => {
         </section>
       </article>
       <SiteFooter />
-    </div>
+    </main>
   );
 };
 
