@@ -55,7 +55,6 @@ const Index = () => {
         path="/"
         schemas={[
           webPageSchema,
-          organizationSchema,
           faqSchema(homeFaqs),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
         ]}

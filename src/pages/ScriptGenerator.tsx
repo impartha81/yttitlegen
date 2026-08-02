@@ -224,13 +224,6 @@ const ScriptGenerator = () => {
       { "@type": "ListItem", position: 2, name: "YouTube Script Generator", item: CANONICAL },
     ],
   };
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "BizinessInfo",
-    url: "https://yttitlegen.lovable.app/",
-    logo: OG_IMAGE,
-  };
   const faqSchema = useMemo(
     () => ({
       "@context": "https://schema.org",

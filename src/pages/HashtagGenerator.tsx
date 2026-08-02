@@ -282,12 +282,6 @@ const HashtagGenerator = () => {
       { "@type": "ListItem", position: 2, name: "YouTube Hashtag Generator", item: CANONICAL },
     ],
   };
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "BizinessInfo",
-    url: "https://yttitlegen.lovable.app/",
-  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

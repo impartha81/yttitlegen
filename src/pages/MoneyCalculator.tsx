@@ -240,12 +240,6 @@ Daily: ${format(results.daily, results.symbol)}`;
       { "@type": "ListItem", position: 2, name: "YouTube Money Calculator", item: CANONICAL },
     ],
   };
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "BizinessInfo",
-    url: "https://yttitlegen.lovable.app/",
-  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
