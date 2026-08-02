@@ -1,7 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import RelatedToolsBar from "./RelatedToolsBar";
 import SiteFooter from "./SiteFooter";
-import { getPageSeo } from "@/lib/seo";
+import Seo from "./Seo";
+import { canonicalFor, getPageSeo } from "@/lib/seo";
 
 interface LegalPageProps {
   title: string;
@@ -14,19 +15,16 @@ interface LegalPageProps {
   noindex?: boolean;
 }
 
-const SITE = "https://yttitlegen.lovable.app";
-const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1b2a5a94-20e0-4959-ab93-163a3a316a30";
-
 const LegalPage = ({ title, description, path, heading, breadcrumbLabel, updated, children, noindex }: LegalPageProps) => {
   const registry = getPageSeo(path);
   const pageTitle = registry?.title ?? title;
   const pageDescription = registry?.description ?? description;
-  const canonical = `${SITE}${path}`;
+  const canonical = canonicalFor(path);
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 1, name: "Home", item: canonicalFor("/") },
       { "@type": "ListItem", position: 2, name: breadcrumbLabel, item: canonical },
     ],
   };
@@ -37,34 +35,20 @@ const LegalPage = ({ title, description, path, heading, breadcrumbLabel, updated
     description: pageDescription,
     url: canonical,
     inLanguage: "en",
-    isPartOf: { "@type": "WebSite", name: "YouTube Title Generator", url: `${SITE}/` },
+    isPartOf: { "@type": "WebSite", name: "BizinessInfo", url: canonicalFor("/") },
     breadcrumb: breadcrumbSchema,
   };
 
   return (
     <main className="min-h-screen bg-background">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={canonical} />
-        <meta
-          name="robots"
-          content={noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"}
-        />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="BizinessInfo" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:alt" content="BizinessInfo — free YouTube SEO tools" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
-      </Helmet>
+      <Seo
+        path={path}
+        title={pageTitle}
+        description={pageDescription}
+        type="article"
+        noindex={noindex}
+        schemas={[webPageSchema, breadcrumbSchema]}
+      />
 
       <nav className="mx-auto max-w-3xl px-4 pt-8 text-xs text-foreground/60" aria-label="Breadcrumb">
         <ol className="flex items-center gap-2">
@@ -85,6 +69,8 @@ const LegalPage = ({ title, description, path, heading, breadcrumbLabel, updated
           {children}
         </div>
       </article>
+
+      <RelatedToolsBar currentHref={path} />
 
       <SiteFooter />
     </main>
