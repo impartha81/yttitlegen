@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "fs";
 import { dirname, resolve } from "path";
 import type { Plugin } from "vite";
-import { OG_IMAGE, SITE, canonicalFor, pages } from "../src/lib/seo";
+import { BRAND, OG_IMAGE, OG_IMAGE_ALT, SITE, canonicalFor, pages } from "../src/lib/seo";
 
 interface BlogEntry {
   slug: string;
@@ -31,27 +31,26 @@ function rewriteHead(
   const canonical = canonicalFor(seo.path);
   const social = seo.ogTitle ?? seo.title;
   const socialDesc = seo.ogDescription ?? seo.description;
-  const swaps: [RegExp, string][] = [
-    [/<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`],
-    [
-      /<meta[^>]*name="description"[^>]*>/,
-      `<meta name="description" content="${esc(seo.description)}">`,
-    ],
-    [/<link[^>]*rel="canonical"[^>]*>/, `<link rel="canonical" href="${canonical}">`],
-    [/<meta[^>]*property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(social)}">`],
-    [
-      /<meta[^>]*property="og:description"[^>]*>/,
-      `<meta property="og:description" content="${esc(socialDesc)}">`,
-    ],
-    [/<meta[^>]*property="og:url"[^>]*>/, `<meta property="og:url" content="${canonical}">`],
-    [/<meta[^>]*name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(social)}">`],
-    [
-      /<meta[^>]*name="twitter:description"[^>]*>/,
-      `<meta name="twitter:description" content="${esc(socialDesc)}">`,
-    ],
-    [/<meta[^>]*property="og:image"[^>]*>/, `<meta property="og:image" content="${OG_IMAGE}">`],
-  ];
-  return swaps.reduce((acc, [re, val]) => acc.replace(re, val), html);
+  const tags = [
+    `<title data-rh="true">${esc(seo.title)}</title>`,
+    `<meta data-rh="true" name="description" content="${esc(seo.description)}">`,
+    `<link data-rh="true" rel="canonical" href="${canonical}">`,
+    `<meta data-rh="true" name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">`,
+    `<meta data-rh="true" property="og:title" content="${esc(social)}">`,
+    `<meta data-rh="true" property="og:description" content="${esc(socialDesc)}">`,
+    `<meta data-rh="true" property="og:url" content="${canonical}">`,
+    `<meta data-rh="true" property="og:type" content="website">`,
+    `<meta data-rh="true" property="og:site_name" content="${BRAND}">`,
+    `<meta data-rh="true" property="og:image" content="${OG_IMAGE}">`,
+    `<meta data-rh="true" property="og:image:alt" content="${esc(OG_IMAGE_ALT)}">`,
+    `<meta data-rh="true" name="twitter:card" content="summary_large_image">`,
+    `<meta data-rh="true" name="twitter:title" content="${esc(social)}">`,
+    `<meta data-rh="true" name="twitter:description" content="${esc(socialDesc)}">`,
+    `<meta data-rh="true" name="twitter:image" content="${OG_IMAGE}">`,
+    `<meta data-rh="true" name="twitter:image:alt" content="${esc(OG_IMAGE_ALT)}">`,
+  ].join("\n    ");
+
+  return html.replace("<!-- route-seo -->", tags);
 }
 
 function buildSitemap(blog: BlogEntry[]) {
